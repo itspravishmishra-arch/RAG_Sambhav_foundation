@@ -1,0 +1,17 @@
+# Several databases behind one chatbot. Copy to config/databases.yaml and set DATABASES_FILE=config/databases.yaml
+# (or pass --databases). SQL and MongoDB can be mixed. Names: a-z, 0-9, "_" and "-", starting with a letter.
+default: shop                          # used by plain role lists in rbac.yaml and when only one database is visible
+
+databases:
+  shop:
+    url_env: SHOP_DATABASE_URL         # connection string in an environment variable (preferred; required in production)
+    bundle: okf_bundle/shop            # notes made by: python okf_generator.py --databases config/databases.yaml
+    description: Online shop - customers, orders, products, reviews
+  hr:
+    url_env: HR_DATABASE_URL
+    bundle: okf_bundle/hr
+    description: Human resources - employees, salaries, departments
+  events:
+    url_env: EVENTS_MONGO_URL          # mongodb://... or mongodb+srv://...
+    bundle: okf_bundle/events
+    description: Website analytics - page views and sessions

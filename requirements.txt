@@ -1,0 +1,23 @@
+# Core (tested with the 1.x line of LangChain)
+langchain>=1.0
+langchain-core>=1.0
+langchain-openai>=1.0
+SQLAlchemy>=2.0
+sqlglot>=25
+PyYAML>=6.0
+python-dotenv>=1.0
+PyJWT[crypto]>=2.8
+numpy>=1.26
+pymongo>=4.6          # MongoDB support (also used for the bson types)
+
+# Other AI services: install only what you use (the error message names the package if one is missing)
+#   pip install langchain-anthropic | langchain-google-genai | langchain-groq | langchain-mistralai | langchain-ollama ...
+
+# Optional: exact token counting for prompt-budget estimates
+#   pip install tiktoken
+
+# Testing
+pytest>=8.0
+mongomock>=4.1        # in-memory MongoDB stand-in for the tests
+
+# Database drivers: SQLite works out of the box. For PostgreSQL also install: psycopg2-binary

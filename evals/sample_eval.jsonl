@@ -1,0 +1,6 @@
+{"question": "How many customers do we have?", "gold_sql": "SELECT COUNT(*) FROM customers", "expect": ["60"]}
+{"question": "How many customers are in each country?", "gold_sql": "SELECT country, COUNT(*) AS n FROM customers GROUP BY country ORDER BY n DESC", "expect": ["India", "30"]}
+{"question": "How many orders were cancelled?", "gold_sql": "SELECT COUNT(*) FROM orders WHERE status = 'cancelled'", "expect": ["45"]}
+{"question": "What are the top 3 products by revenue?", "gold_sql": "SELECT p.name, SUM(oi.quantity * oi.unit_price) AS revenue FROM order_items oi JOIN products p ON p.product_id = oi.product_id GROUP BY p.name ORDER BY revenue DESC LIMIT 3", "expect": ["Mechanical Keyboard"]}
+{"question": "What is the average review rating per category?", "gold_sql": "SELECT c.name, AVG(r.rating) AS avg_rating FROM reviews r JOIN products p ON p.product_id = r.product_id JOIN categories c ON c.category_id = p.category_id GROUP BY c.name ORDER BY avg_rating DESC", "expect": ["Sports"]}
+{"question": "Which customers placed more than 8 orders?", "gold_sql": "SELECT c.full_name, COUNT(*) AS n FROM orders o JOIN customers c ON c.customer_id = o.customer_id GROUP BY c.customer_id, c.full_name HAVING COUNT(*) > 8 ORDER BY n DESC", "expect": ["Sneha Iyer"]}

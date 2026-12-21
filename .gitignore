@@ -1,0 +1,25 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Local test data and throwaway bundles
+*.db
+okf_bundle_sample/
+okf_bundle_all/
+okf_bundle_employer_acquisition/
+config/databases.yaml
+config/rbac.multi.yaml
+
+# The real bundle (okf_bundle/) is meant to be committed so descriptions are
+# versioned and reviewed. Check it contains nothing sensitive first.
+
+# Runtime output
+logs/
+evals/*_report.json
+*.backup

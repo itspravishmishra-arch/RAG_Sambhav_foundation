@@ -1,0 +1,13 @@
+# Access control for several databases: role -> database -> table/collection patterns (fnmatch).
+# Deny by default. "!pattern" denies and always wins. A database where a role has nothing allowed does not
+# exist for that role: it is never listed, routed to or described.
+default_database: shop      # a plain list (like "viewer" below) applies to this database ONLY
+
+roles:
+  admin:   {"*": ["*"]}                                   # every database, everything (use sparingly)
+  analyst:
+    shop:   [customers, orders, order_items, products, categories, reviews]
+    events: [page_views]
+  hrbp:
+    hr:     ["*", "!salary_history"]
+  viewer:   [products, categories]                        # plain list: default database only

@@ -1,0 +1,13 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements-server.txt
+      - run: pytest -q                  # unit tests, SQL policy accuracy, red-team suite (fails on any breach)
+      - run: python -m redteam          # prints the attack table; exit code 1 on any breach
+      - run: python -m pipeline.bench --requests 16 --fast-ms 20 --strong-ms 60 --embed-ms 10

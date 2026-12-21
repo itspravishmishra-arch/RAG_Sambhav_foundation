@@ -1,0 +1,7 @@
+# role -> table patterns (fnmatch). Deny by default; a pattern starting with "!" is a deny and always wins.
+# Roles come from the access token (claim set by AUTH_ROLES_CLAIM). A user with several roles gets the union of allows.
+roles:
+  admin:   {"*": ["*"]}
+  analyst: [customers, orders, order_items, products, categories, reviews]
+  support: [customers, orders, "!order_items"]
+  viewer:  [products, categories]

@@ -1,0 +1,9 @@
+.env
+.git
+*.db
+logs/
+tests/
+redteam/
+__pycache__/
+.venv/
+okf_bundle_sample/

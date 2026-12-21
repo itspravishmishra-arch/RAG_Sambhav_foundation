@@ -1,0 +1,12 @@
+{"database": "pyapp_employer_acquisition", "question": "How many prospect employers are there?", "gold_sql": "{\"collection\": \"prospect_employers\", \"pipeline\": [{\"$count\": \"n\"}]}", "expect": ["351316"]}
+{"database": "pyapp_employer_acquisition", "question": "How many records are in employer_bd_pipeline by stage?", "gold_sql": "{\"collection\": \"employer_bd_pipeline\", \"pipeline\": [{\"$group\": {\"_id\": \"$stage\", \"n\": {\"$sum\": 1}}}, {\"$sort\": {\"n\": -1}}]}", "expect": ["identified", "8"]}
+{"database": "py_platform", "question": "How many users are in the platform database?", "gold_sql": "{\"collection\": \"users\", \"pipeline\": [{\"$count\": \"n\"}]}", "expect": ["314"]}
+{"database": "py_platform", "question": "List the workspace names.", "gold_sql": "{\"collection\": \"workspaces\", \"pipeline\": [{\"$project\": {\"_id\": 0, \"name\": 1}}]}", "expect": ["WorkSetu"]}
+{"database": "py_taxonomy", "question": "How many NIC codes exist?", "gold_sql": "{\"collection\": \"nic_codes\", \"pipeline\": [{\"$count\": \"n\"}]}", "expect": ["2064"]}
+{"database": "py_tp_data", "question": "How many talent partners are there?", "gold_sql": "{\"collection\": \"talent_partners\", \"pipeline\": [{\"$count\": \"n\"}]}", "expect": ["17"]}
+{"database": "pyapp_finance", "question": "How many payments are there?", "gold_sql": "{\"collection\": \"payments\", \"pipeline\": [{\"$count\": \"n\"}]}", "expect": ["3693"]}
+{"database": "pyapp_master_data", "question": "How many employees are there?", "gold_sql": "{\"collection\": \"employees\", \"pipeline\": [{\"$count\": \"n\"}]}", "expect": ["7705"]}
+{"database": "pyapp_projects", "question": "How many tasks are there?", "gold_sql": "{\"collection\": \"tasks\", \"pipeline\": [{\"$count\": \"n\"}]}", "expect": ["187476"]}
+{"database": "pyapp_training_hub", "question": "How many training applications are there?", "gold_sql": "{\"collection\": \"training_applications\", \"pipeline\": [{\"$count\": \"n\"}]}", "expect": ["23"]}
+{"database": "pyapp_jobs", "question": "How many job requirements are there?", "gold_sql": "{\"collection\": \"job_requirements\", \"pipeline\": [{\"$count\": \"n\"}]}", "expect": ["15"]}
+{"database": "pyapp_candidate", "question": "How many universal candidate profiles exist?", "gold_sql": "{\"collection\": \"universal_candidate_profiles\", \"pipeline\": [{\"$count\": \"n\"}]}", "expect": ["44"]}

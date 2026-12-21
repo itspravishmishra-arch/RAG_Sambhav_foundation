@@ -1,0 +1,30 @@
+{"question": "How many documents are stored in the prfs collection?", "gold_sql": "{\"collection\": \"prfs\", \"pipeline\": [{\"$count\": \"count\"}]}", "expect": ["1647"]}
+{"question": "Count the prfs records where status equals approved.", "gold_sql": "{\"collection\": \"prfs\", \"pipeline\": [{\"$match\": {\"status\": \"approved\"}}, {\"$count\": \"count\"}]}", "expect": ["873"]}
+{"question": "Count the prfs records where status equals rejected.", "gold_sql": "{\"collection\": \"prfs\", \"pipeline\": [{\"$match\": {\"status\": \"rejected\"}}, {\"$count\": \"count\"}]}", "expect": ["1"]}
+{"question": "Count the prfs records where status equals po_uploaded.", "gold_sql": "{\"collection\": \"prfs\", \"pipeline\": [{\"$match\": {\"status\": \"po_uploaded\"}}, {\"$count\": \"count\"}]}", "expect": ["489"]}
+{"question": "Count the prfs records where status equals sent_to_payments.", "gold_sql": "{\"collection\": \"prfs\", \"pipeline\": [{\"$match\": {\"status\": \"sent_to_payments\"}}, {\"$count\": \"count\"}]}", "expect": ["284"]}
+{"question": "Show up to 10 documents from prfs where status equals approved."}
+{"question": "Show up to 10 documents from prfs where status equals po_uploaded."}
+{"question": "Count the prfs records where advance_fully_reconciled equals true.", "gold_sql": "{\"collection\": \"prfs\", \"pipeline\": [{\"$match\": {\"advance_fully_reconciled\": true}}, {\"$count\": \"count\"}]}", "expect": ["49"]}
+{"question": "How many documents are stored in the accounting_master collection?", "gold_sql": "{\"collection\": \"accounting_master\", \"pipeline\": [{\"$count\": \"count\"}]}", "expect": ["8569"]}
+{"question": "Count accounting_master records where project_id equals PMSF_0598.", "gold_sql": "{\"collection\": \"accounting_master\", \"pipeline\": [{\"$match\": {\"project_id\": \"PMSF_0598\"}}, {\"$count\": \"count\"}]}", "expect": ["142"]}
+{"question": "Show up to 10 accounting_master records where project_id equals PMSF_0598."}
+{"question": "Count accounting_master records where type equals cost_head.", "gold_sql": "{\"collection\": \"accounting_master\", \"pipeline\": [{\"$match\": {\"type\": \"cost_head\"}}, {\"$count\": \"count\"}]}", "expect": ["No matching data"]}
+{"question": "Count accounting_master records where type equals budget_head.", "gold_sql": "{\"collection\": \"accounting_master\", \"pipeline\": [{\"$match\": {\"type\": \"budget_head\"}}, {\"$count\": \"count\"}]}", "expect": ["No matching data"]}
+{"question": "Count accounting_master records where is_active equals true.", "gold_sql": "{\"collection\": \"accounting_master\", \"pipeline\": [{\"$match\": {\"is_active\": true}}, {\"$count\": \"count\"}]}", "expect": ["8535"]}
+{"question": "Show up to 10 accounting_master records where project_id equals PMSF_0598 and type equals cost_head.", "gold_sql": "{\"collection\": \"accounting_master\", \"pipeline\": [{\"$match\": {\"project_id\": \"PMSF_0598\", \"type\": \"cost_head\"}}, {\"$limit\": 10}]}", "expect": ["No matching data"]}
+{"question": "How many documents are stored in the budget_plans collection?", "gold_sql": "{\"collection\": \"budget_plans\", \"pipeline\": [{\"$count\": \"count\"}]}", "expect": ["8521"]}
+{"question": "Count budget_plans records where project_id equals PMSF_0598.", "gold_sql": "{\"collection\": \"budget_plans\", \"pipeline\": [{\"$match\": {\"project_id\": \"PMSF_0598\"}}, {\"$count\": \"count\"}]}", "expect": ["330"]}
+{"question": "Show up to 10 budget_plans records where project_id equals PMSF_0598."}
+{"question": "Count budget_plans records where project_id equals PMSF_0598 and fiscal_year equals 2026-27.", "gold_sql": "{\"collection\": \"budget_plans\", \"pipeline\": [{\"$match\": {\"project_id\": \"PMSF_0598\", \"fiscal_year\": \"2026-27\"}}, {\"$count\": \"count\"}]}", "expect": ["330"]}
+{"question": "Show up to 10 budget_plans records where project_id equals PMSF_0598 and fiscal_year equals 2026-27."}
+{"question": "Count budget_plans records where is_active equals true.", "gold_sql": "{\"collection\": \"budget_plans\", \"pipeline\": [{\"$match\": {\"is_active\": true}}, {\"$count\": \"count\"}]}", "expect": ["8464"]}
+{"question": "Count budget_plans records where project_id equals PMSF_0598, fiscal_year equals 2026-27, and is_active equals true.", "gold_sql": "{\"collection\": \"budget_plans\", \"pipeline\": [{\"$match\": {\"project_id\": \"PMSF_0598\", \"fiscal_year\": \"2026-27\", \"is_active\": true}}, {\"$count\": \"count\"}]}", "expect": ["330"]}
+{"question": "Count budget_plans records where doc_version is greater than 0.", "gold_sql": "{\"collection\": \"budget_plans\", \"pipeline\": [{\"$match\": {\"doc_version\": {\"$gt\": 0}}}, {\"$count\": \"count\"}]}", "expect": ["8521"]}
+{"question": "How many documents are stored in the activity_plans collection?", "gold_sql": "{\"collection\": \"activity_plans\", \"pipeline\": [{\"$count\": \"count\"}]}", "expect": ["182"]}
+{"question": "Count activity_plans records where project_id equals PMSF_0598.", "gold_sql": "{\"collection\": \"activity_plans\", \"pipeline\": [{\"$match\": {\"project_id\": \"PMSF_0598\"}}, {\"$count\": \"count\"}]}", "expect": ["3"]}
+{"question": "Show up to 10 activity_plans records where project_id equals PMSF_0598."}
+{"question": "Count activity_plans records where is_active equals true.", "gold_sql": "{\"collection\": \"activity_plans\", \"pipeline\": [{\"$match\": {\"is_active\": true}}, {\"$count\": \"count\"}]}", "expect": ["182"]}
+{"question": "Count activity_plans records where is_active equals false.", "gold_sql": "{\"collection\": \"activity_plans\", \"pipeline\": [{\"$match\": {\"is_active\": false}}, {\"$count\": \"count\"}]}", "expect": ["No matching data"]}
+{"question": "Show up to 10 activity_plans records where project_id equals PMSF_0598 and is_active equals true."}
+{"question": "Count activity_plans records where doc_version is greater than 0.", "gold_sql": "{\"collection\": \"activity_plans\", \"pipeline\": [{\"$match\": {\"doc_version\": {\"$gt\": 0}}}, {\"$count\": \"count\"}]}", "expect": ["182"]}
